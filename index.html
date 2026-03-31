@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FideliApp - Landing Page</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            color: #fff;
+            min-height: 100vh;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(15, 15, 26, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #888;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #00ff88;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            color: #0f0f1a;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 160px 60px 100px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .hero-content h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+        
+        .hero-content h1 span {
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .hero-content p {
+            font-size: 20px;
+            color: #888;
+            line-height: 1.6;
+            margin-bottom: 40px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid #333;
+            color: #fff;
+            padding: 12px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: border-color 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            border-color: #00ff88;
+        }
+        
+        /* Phone Mockup */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+        }
+        
+        .phone-mockup {
+            width: 280px;
+            height: 560px;
+            background: linear-gradient(145deg, #2a2a4a, #1a1a2e);
+            border-radius: 40px;
+            padding: 15px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg, #1a1a2e 0%, #0f0f1a 100%);
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .phone-notch {
+            width: 120px;
+            height: 25px;
+            background: #000;
+            border-radius: 0 0 15px 15px;
+            margin: 0 auto;
+        }
+        
+        /* Wallet Card */
+        .wallet-card {
+            margin: 30px 15px;
+            background: linear-gradient(135deg, #ff6b35 0%, #ff3366 100%);
+            border-radius: 16px;
+            padding: 20px;
+            color: #fff;
+        }
+        
+        .wallet-card .business-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .wallet-card .points-display {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .wallet-card .points-number {
+            font-size: 48px;
+            font-weight: 800;
+        }
+        
+        .wallet-card .points-label {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+        
+        .wallet-card .progress-bar {
+            height: 8px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+        
+        .wallet-card .progress-fill {
+            width: 70%;
+            height: 100%;
+            background: #fff;
+            border-radius: 4px;
+        }
+        
+        .wallet-card .reward-text {
+            font-size: 11px;
+            text-align: center;
+            opacity: 0.9;
+        }
+        
+        /* Features Section */
+        .features {
+            padding: 100px 60px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 60px;
+        }
+        
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+        
+        .feature-card {
+            background: linear-gradient(145deg, rgba(42, 42, 74, 0.5), rgba(26, 26, 46, 0.5));
+            border: 1px solid #333;
+            border-radius: 24px;
+            padding: 40px;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff88;
+        }
+        
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            margin-bottom: 24px;
+        }
+        
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+        }
+        
+        .feature-card p {
+            color: #888;
+            line-height: 1.6;
+        }
+        
+        /* How It Works */
+        .how-it-works {
+            padding: 100px 60px;
+            background: rgba(0, 255, 136, 0.03);
+        }
+        
+        .steps-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 30px;
+            margin-bottom: 50px;
+            align-items: start;
+        }
+        
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #0f0f1a;
+        }
+        
+        .step-content h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .step-content p {
+            color: #888;
+            font-size: 18px;
+        }
+        
+        /* Pricing */
+        .pricing {
+            padding: 100px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+        
+        .pricing-card {
+            background: linear-gradient(145deg, rgba(42, 42, 74, 0.5), rgba(26, 26, 46, 0.5));
+            border: 1px solid #333;
+            border-radius: 24px;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .pricing-card.featured {
+            border-color: #00ff88;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        
+        .pricing-card .price {
+            font-size: 48px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 20px 0;
+        }
+        
+        .pricing-card .price span {
+            font-size: 16px;
+            color: #888;
+            -webkit-text-fill-color: #888;
+        }
+        
+        .pricing-card ul {
+            list-style: none;
+            margin: 30px 0;
+            text-align: left;
+        }
+        
+        .pricing-card ul li {
+            padding: 10px 0;
+            color: #888;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .pricing-card ul li::before {
+            content: "✓";
+            color: #00ff88;
+            font-weight: 700;
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 100px 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(0, 255, 136, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+        }
+        
+        .cta h2 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .cta p {
+            color: #888;
+            font-size: 20px;
+            margin-bottom: 40px;
+        }
+        
+        /* Footer */
+        footer {
+            padding: 60px;
+            text-align: center;
+            border-top: 1px solid #222;
+        }
+        
+        footer p {
+            color: #666;
+        }
+        
+        @media (max-width: 768px) {
+            nav { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .hero { 
+                grid-template-columns: 1fr; 
+                padding: 120px 20px 60px;
+                text-align: center;
+            }
+            .hero-content h1 { font-size: 36px; }
+            .hero-buttons { justify-content: center; flex-wrap: wrap; }
+            .features-grid, .pricing-grid { grid-template-columns: 1fr; }
+            .pricing-card.featured { transform: none; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">🎯 FideliApp</div>
+        <ul class="nav-links">
+            <li><a href="#features">Características</a></li>
+            <li><a href="#como-funciona">Cómo Funciona</a></li>
+            <li><a href="#precios">Precios</a></li>
+        </ul>
+        <a href="#" class="btn-primary">Empezar Gratis</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Fideliza clientes <span>sin que descarguen nada</span></h1>
+            <p>Programa de puntos directo en Google Wallet y Apple Wallet. Tus clientes escanean un QR y listo — cero apps, cero fricción, 100% resultados.</p>
+            <div class="hero-buttons">
+                <a href="#" class="btn-primary">Empezar Gratis</a>
+                <a href="#" class="btn-secondary">Ver Demo →</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="phone-mockup">
+                <div class="phone-screen">
+                    <div class="phone-notch"></div>
+                    <div class="wallet-card">
+                        <div class="business-name">🍔 ASADERO DON PEPE</div>
+                        <div class="points-display">
+                            <div class="points-number">7</div>
+                            <div class="points-label">PUNTOS</div>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill"></div>
+                        </div>
+                        <div class="reward-text">🎁 ¡3 más para tu ALMUERZO GRATIS!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features">
+        <h2 class="section-title">¿Por qué FideliApp?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Cero Descargas</h3>
+                <p>Tus clientes usan el Wallet que ya tienen. No les pides instalar otra app — solo escanean y guardan.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Setup en 5 Minutos</h3>
+                <p>Crea tu programa, imprime tu QR, y empieza a dar puntos. Sin complicaciones técnicas.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Ve Todo en Tiempo Real</h3>
+                <p>Dashboard simple para ver clientes activos, puntos dados, y premios canjeados.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔔</div>
+                <h3>Notificaciones Push</h3>
+                <p>La tarjeta se actualiza sola. El cliente ve sus puntos actualizarse en tiempo real.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3>Tu Marca, Tu Estilo</h3>
+                <p>Personaliza colores, logo, y premios. Cada tarjeta representa tu negocio.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Precio Justo</h3>
+                <p>Plan gratuito para empezar. Sin comisiones ocultas ni contratos largos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="how-it-works" id="como-funciona">
+        <div class="steps-container">
+            <h2 class="section-title">¿Cómo Funciona?</h2>
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h3>Crea tu programa</h3>
+                    <p>Define tus reglas: "10 puntos = 1 café gratis" o "5 cortes = 1 gratis". Tú decides.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h3>Imprime tu QR</h3>
+                    <p>Ponlo en tu mostrador, menú, o pared. Es tu puerta de entrada al programa.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h3>Cliente escanea = Tarjeta guardada</h3>
+                    <p>Un tap y la tarjeta queda en su Google Wallet o Apple Wallet. Cero fricción.</p>
+                </div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h3>Da puntos con un tap</h3>
+                    <p>Escanea la tarjeta del cliente desde tu panel. Los puntos se actualizan al instante.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="precios">
+        <h2 class="section-title">Precios Simples</h2>
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <h3>Starter</h3>
+                <div class="price">$0<span>/mes</span></div>
+                <ul>
+                    <li>Hasta 50 clientes</li>
+                    <li>1 programa de puntos</li>
+                    <li>QR para mostrador</li>
+                    <li>Panel básico</li>
+                </ul>
+                <a href="#" class="btn-primary" style="display: block;">Empezar Gratis</a>
+            </div>
+            <div class="pricing-card featured">
+                <h3>Pro</h3>
+                <div class="price">$19<span>/mes</span></div>
+                <ul>
+                    <li>Clientes ilimitados</li>
+                    <li>Múltiples programas</li>
+                    <li>Personalización completa</li>
+                    <li>Estadísticas avanzadas</li>
+                    <li>Soporte prioritario</li>
+                </ul>
+                <a href="#" class="btn-primary" style="display: block;">Elegir Pro</a>
+            </div>
+            <div class="pricing-card">
+                <h3>Negocio</h3>
+                <div class="price">$49<span>/mes</span></div>
+                <ul>
+                    <li>Todo de Pro</li>
+                    <li>Múltiples locales</li>
+                    <li>API access</li>
+                    <li>Integraciones POS</li>
+                    <li>Account manager</li>
+                </ul>
+                <a href="#" class="btn-primary" style="display: block;">Contactar</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <h2>¿Listo para fidelizar mejor?</h2>
+        <p>Únete a cientos de negocios que ya usan FideliApp en Ecuador</p>
+        <a href="#" class="btn-primary">Crear Mi Cuenta Gratis →</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 FideliApp — Hecho con 💚 en Ecuador</p>
+    </footer>
+</body>
+</html>

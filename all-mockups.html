@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FideliApp - Todos los Mockups</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
+            min-height: 100vh;
+            padding: 60px 20px;
+            color: #fff;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        h1 span {
+            background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            text-align: center;
+            color: #888;
+            margin-bottom: 60px;
+            font-size: 18px;
+        }
+        .mockups-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .mockup-card {
+            background: linear-gradient(145deg, rgba(42, 42, 74, 0.5), rgba(26, 26, 46, 0.5));
+            border: 1px solid #333;
+            border-radius: 24px;
+            padding: 30px;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #fff;
+            display: block;
+        }
+        .mockup-card:hover {
+            transform: translateY(-5px);
+            border-color: #00ff88;
+            box-shadow: 0 20px 40px rgba(0, 255, 136, 0.15);
+        }
+        .mockup-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .mockup-card h2 {
+            font-size: 22px;
+            margin-bottom: 10px;
+        }
+        .mockup-card p {
+            color: #888;
+            line-height: 1.6;
+        }
+        .tag {
+            display: inline-block;
+            background: rgba(0, 255, 136, 0.15);
+            color: #00ff88;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎯 <span>FideliApp</span> Mockups</h1>
+        <p class="subtitle">Diseños completos para el sistema de fidelización</p>
+        
+        <div class="mockups-grid">
+            <a href="index.html" class="mockup-card">
+                <div class="mockup-icon">🌐</div>
+                <h2>Landing Page</h2>
+                <p>Página principal para captar negocios. Hero, features, pricing, y CTA.</p>
+                <span class="tag">Web Marketing</span>
+            </a>
+            
+            <a href="dashboard.html" class="mockup-card">
+                <div class="mockup-icon">📊</div>
+                <h2>Dashboard Negocio</h2>
+                <p>Panel de control para el dueño del negocio. Stats, clientes, QR, actividad.</p>
+                <span class="tag">Web App</span>
+            </a>
+            
+            <a href="mobile-app.html" class="mockup-card">
+                <div class="mockup-icon">📱</div>
+                <h2>App Mobile</h2>
+                <p>3 pantallas: Home del negocio, resultado de escaneo, y vista del cliente en Wallet.</p>
+                <span class="tag">Mobile UI</span>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>© 2026 FideliApp — Mockups para Tony</p>
+        </div>
+    </div>
+</body>
+</html>
